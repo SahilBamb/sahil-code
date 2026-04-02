@@ -1,0 +1,16 @@
+[package]
+name = "claw-providers"
+version.workspace = true
+edition.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+claw-core = { path = "../core" }
+claw-tools = { path = "../tools" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+reqwest = { version = "0.12", features = ["json", "stream", "blocking"] }
+futures-util = { workspace = true }

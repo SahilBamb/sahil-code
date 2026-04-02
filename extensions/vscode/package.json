@@ -1,0 +1,95 @@
+{
+  "name": "claw-vscode",
+  "displayName": "Claw - AI Coding Agent",
+  "description": "VS Code integration for the Claw model-agnostic coding agent",
+  "version": "0.1.0",
+  "publisher": "claw",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onCommand:claw.startChat",
+    "onCommand:claw.newSession"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "claw.startChat",
+        "title": "Claw: Start Chat"
+      },
+      {
+        "command": "claw.newSession",
+        "title": "Claw: New Session"
+      },
+      {
+        "command": "claw.approveToolCall",
+        "title": "Claw: Approve Tool Call"
+      },
+      {
+        "command": "claw.denyToolCall",
+        "title": "Claw: Deny Tool Call"
+      },
+      {
+        "command": "claw.showHistory",
+        "title": "Claw: Show Session History"
+      },
+      {
+        "command": "claw.exportSession",
+        "title": "Claw: Export Session"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "claw",
+          "title": "Claw",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "claw": [
+        {
+          "type": "webview",
+          "id": "claw.chatPanel",
+          "name": "Chat"
+        },
+        {
+          "id": "claw.toolCalls",
+          "name": "Tool Calls"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Claw",
+      "properties": {
+        "claw.serverUrl": {
+          "type": "string",
+          "default": "http://localhost:8080",
+          "description": "URL of the claw server"
+        },
+        "claw.autoApproveReadOnly": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-approve read-only tool calls"
+        },
+        "claw.showDiffPreview": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show diff preview before file edits"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
